@@ -128,6 +128,16 @@ public class MemoryStatusActivity extends ContactsActivity {
         }
     }
 
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        final int itemId = item.getItemId();
+        if (itemId == android.R.id.home) {  // See ActionBar#setDisplayHomeAsUpEnabled()
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
     public class LoaderThread extends Thread {
         @Override
         public void run() {
