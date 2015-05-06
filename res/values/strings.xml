@@ -660,6 +660,7 @@
     <!-- Button label to prompt the user to add another account (when there are already existing accounts on the device) [CHAR LIMIT=30] -->
     <string name="add_new_account">Add new account</string>
     <string name="select_all">All</string>
+    <string name="reading_from_SIM_card">Reading from SIM card...</string>
     <string name="btn_ok">Ok</string>
     <string name="btn_cancel">Cancel</string>
     <string name="menu_sendViaSMS">Send contact via SMS</string>

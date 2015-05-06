@@ -71,6 +71,15 @@
         />
     </LinearLayout>
 
+    <TextView android:id="@+id/reading_from_SIM_card"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_centerVertical="true"
+        android:gravity="center"
+        android:textAppearance="?android:attr/textAppearanceLarge"
+        android:text="@string/reading_from_SIM_card"
+    />
+
     <ListView android:layout_width="match_parent"
         android:layout_height="0dip"
         android:layout_weight="1.0"
