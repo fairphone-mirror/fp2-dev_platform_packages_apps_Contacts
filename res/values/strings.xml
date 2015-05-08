@@ -774,4 +774,7 @@
     <string name="delete_call_message">Deleting call logs ...</string>
     <string name="delete_call_alert">Sure to delete the call logs selected?</string>
     <string name="title_del_call">Delete</string>
+    <string name="import_successed">success</string>
+    <string name="import_failed">fail</string>
+    <string name="import_canceled">cancel</string>
 </resources>

@@ -299,6 +299,9 @@
     <string name="delete_call_message">正在删除通话记录 ...</string>
     <string name="title_del_call">删除</string>
     <string name="delete_call_alert">"确定要删除选中的通话记录吗?"</string>
+    <string name="import_successed">成功</string>
+    <string name="import_failed">失败</string>
+    <string name="import_canceled">取消</string>
     <!-- no translation found for message_from_you_prefix (7180706529908434482) -->
     <skip />
 </resources>

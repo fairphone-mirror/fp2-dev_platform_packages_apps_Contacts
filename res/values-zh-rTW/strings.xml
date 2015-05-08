@@ -271,4 +271,7 @@
     <string name="content_description_recent_call_type_missed" msgid="7371810920196048204">"未接來電"</string>
     <string name="content_description_recent_call" msgid="6204048362763219585">"近期通話。<xliff:g id="CALL_DETAILS">%s</xliff:g>。點選即可回電"</string>
     <string name="message_from_you_prefix" msgid="7180706529908434482">"您：<xliff:g id="SMS_BODY">%s</xliff:g>"</string>
+    <string name="import_successed">成功</string>
+    <string name="import_failed">失敗</string>
+    <string name="import_canceled">取消</string>
 </resources>

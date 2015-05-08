@@ -104,6 +104,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
+import android.database.sqlite.SQLiteException;
 
 public class MultiPickContactActivity extends ListActivity implements
         View.OnClickListener, TextView.OnEditorActionListener,
@@ -1461,6 +1462,8 @@ public class MultiPickContactActivity extends ListActivity implements
         private int mTotalCount = 0;
         // The real count have imported.
         private int mActualCount = 0;
+        // The real count have imported successed.
+        private int mActualSuccessedCount = 0;
 
         private Account mAccount;
 
@@ -1484,7 +1487,10 @@ public class MultiPickContactActivity extends ListActivity implements
             while (!mCanceled && it.hasNext()) {
                 String key = it.next();
                 String[] values = mChoiceSet.getStringArray(key);
-                actuallyImportOneSimContact(values, resolver, mAccount);
+
+                // actuallyImportOneSimContact(values, resolver, mAccount);
+                if (actuallyImportOneSimContact(values, resolver, mAccount))
+                    mActualSuccessedCount++;
                 mActualCount++;
                 mProgressDialog.incrementProgressBy(1);
             }
@@ -1494,12 +1500,20 @@ public class MultiPickContactActivity extends ListActivity implements
         public void onCancel(DialogInterface dialog) {
             mCanceled = true;
             // Give a toast show to tell user import termination.
-            if (mActualCount < mTotalCount) {
-                Toast.makeText(mContext, R.string.import_stop, Toast.LENGTH_SHORT).show();
-            } else {
-                Toast.makeText(mContext, R.string.import_finish, Toast.LENGTH_SHORT)
-                        .show();
+            // if (mActualCount < mTotalCount) {
+            // Toast.makeText(mContext, R.string.import_stop, Toast.LENGTH_SHORT).show();
+            //} else {
+            // Toast.makeText(mContext, R.string.import_finish, Toast.LENGTH_SHORT)
+            // .show();
+            //}
+            String promptMessage = mContext.getString(R.string.import_successed)+mActualSuccessedCount;
+            if (mActualCount-mActualSuccessedCount > 0) {
+                promptMessage += ", "+mContext.getString(R.string.import_failed)+(mActualCount-mActualSuccessedCount);
             }
+            if (mTotalCount-mActualCount > 0) {
+                promptMessage += ", "+mContext.getString(R.string.import_canceled)+(mTotalCount-mActualCount);
+             }
+             Toast.makeText(mContext, promptMessage, Toast.LENGTH_SHORT).show();
         }
 
         public void onClick(DialogInterface dialog, int which) {
@@ -1510,7 +1524,7 @@ public class MultiPickContactActivity extends ListActivity implements
         }
     }
 
-    private static void actuallyImportOneSimContact(
+    private static boolean actuallyImportOneSimContact(
             String[] values, final ContentResolver resolver, Account account) {
 
         final String name = values[SIM_COLUMN_DISPLAY_NAME];
@@ -1581,11 +1595,17 @@ public class MultiPickContactActivity extends ListActivity implements
 
         try {
             resolver.applyBatch(ContactsContract.AUTHORITY, operationList);
+        } catch (SQLiteException e) {
+            log(String.format("%s: %s", e.toString(), e.getMessage()));
+        return false;
         } catch (RemoteException e) {
             log(String.format("%s: %s", e.toString(), e.getMessage()));
+            return false;
         } catch (OperationApplicationException e) {
             log(String.format("%s: %s", e.toString(), e.getMessage()));
+            return false;
         }
+        return true;
     }
 
     /**
