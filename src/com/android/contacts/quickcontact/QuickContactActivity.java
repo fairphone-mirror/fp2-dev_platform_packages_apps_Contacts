@@ -23,6 +23,7 @@ import android.app.Activity;
 import android.app.Fragment;
 import android.app.LoaderManager.LoaderCallbacks;
 import android.app.SearchManager;
+import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.ContentUris;
 import android.content.ContentValues;
@@ -32,6 +33,7 @@ import android.content.Loader;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.content.res.Resources;
+import android.content.DialogInterface;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
@@ -2029,6 +2031,32 @@ public class QuickContactActivity extends ContactsActivity {
         }
     }
 
+    private void doDeleteContact(Uri contactUri) {
+        final Intent intent = ContactSaveService.createDeleteContactIntent(
+                QuickContactActivity.this, contactUri);
+        startService(intent);
+    }
+
+    private void deleteContact() {
+        if(mContactData != null) {
+            final Uri delUri = mContactData.getLookupUri();
+            AlertDialog mDialog = new AlertDialog.Builder(this)
+	                .setIconAttribute(android.R.attr.alertDialogIcon)
+	                .setMessage(R.string.deleteConfirmation)
+	                .setNegativeButton(android.R.string.cancel, null)
+	                .setPositiveButton(android.R.string.ok,
+	                    new DialogInterface.OnClickListener() {
+	                        @Override
+	                        public void onClick(DialogInterface dialog, int whichButton) {
+	                            doDeleteContact(delUri);
+	                        }
+	                    }
+	                )
+	                .create();
+	        mDialog.show();
+        }
+    }
+
     private void shareContact() {
         final String lookupKey = mContactData.getLookupKey();
         Uri shareUri = Uri.withAppendedPath(Contacts.CONTENT_VCARD_URI, lookupKey);
@@ -2182,6 +2210,9 @@ public class QuickContactActivity extends ContactsActivity {
                 } else if (isContactEditable()) {
                     editContact();
                 }
+                return true;
+            case R.id.menu_delete:
+                deleteContact();
                 return true;
             case R.id.menu_share:
                 shareContact();
