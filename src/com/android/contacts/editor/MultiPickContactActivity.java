@@ -211,6 +211,7 @@ public class MultiPickContactActivity extends ListActivity implements
     private Button mOKButton;
     private Button mCancelButton;
     private TextView mSelectAllLabel;
+    private TextView mReadingFromSdcard;
     private CheckBox mSelectAllCheckBox;
     private int mMode;
     private boolean mSelectCallLog;
@@ -308,6 +309,8 @@ public class MultiPickContactActivity extends ListActivity implements
         mContext = getApplicationContext();
         accountManager = AccountManager.get(mContext);
         initResource();
+
+        mReadingFromSdcard.setVisibility(View.VISIBLE);
         startQuery();
         //register receiver.
         IntentFilter filter = new IntentFilter();
@@ -353,6 +356,7 @@ public class MultiPickContactActivity extends ListActivity implements
         mSelectAllCheckBox = (CheckBox) findViewById(R.id.select_all_check);
         mSelectAllCheckBox.setOnClickListener(this);
         mSelectAllLabel = (TextView) findViewById(R.id.select_all_label);
+        mReadingFromSdcard = (TextView) findViewById(R.id.reading_from_SIM_card);
     }
 
     @Override
@@ -1373,6 +1377,7 @@ public class MultiPickContactActivity extends ListActivity implements
         public void changeCursor(Cursor cursor) {
             super.changeCursor(cursor);
             if (!isSearchMode()) {
+                mReadingFromSdcard.setVisibility(View.GONE);
                 if (cursor == null || cursor.getCount() == 0) {
                     mSelectAllCheckBox.setChecked(false);
                     mSelectAllLabel.setEnabled(false);
