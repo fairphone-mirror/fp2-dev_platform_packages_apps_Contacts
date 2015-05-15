@@ -1778,6 +1778,7 @@ public class QuickContactActivity extends ContactsActivity {
                     Log.i(TAG, "No contact found: " + ((ContactLoader)loader).getLookupUri());
                     Toast.makeText(QuickContactActivity.this, R.string.invalidContactMessage,
                             Toast.LENGTH_LONG).show();
+                    finish();
                 }
                 return;
             }
