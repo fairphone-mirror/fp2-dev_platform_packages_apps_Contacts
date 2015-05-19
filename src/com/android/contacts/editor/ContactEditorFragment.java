@@ -1917,7 +1917,12 @@ public class ContactEditorFragment extends Fragment implements
                 // If there isn't an account specified, then this is likely a phone-local
                 // contact, so we should continue setting up the editor by automatically selecting
                 // the most appropriate account.
-                createContact();
+                try {
+                    Thread.sleep(500);
+                } catch (Exception e) {
+                    // do nothing
+                }
+                selectAccountAndCreateContact();
                 break;
             }
             case REQUEST_CODE_PICK_RINGTONE: {
