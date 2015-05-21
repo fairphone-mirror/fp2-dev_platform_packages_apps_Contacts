@@ -619,7 +619,7 @@ public class ContactEditorFragment extends Fragment implements
                 }
             }
             // Editor should always present a local profile for editing
-            if (!localProfileExists) {
+            if (localProfileExists) {
                 final RawContact rawContact = new RawContact();
                 rawContact.setAccountToLocal();
 
