@@ -985,7 +985,6 @@ public class QuickContactActivity extends ContactsActivity {
         // If returning from a launched activity, repopulate the contact and about card
         if (mHasIntentLaunched) {
             mHasIntentLaunched = false;
-            populateContactAndAboutCard(mCachedCp2DataCardModel);
         }
     }
 
