@@ -48,6 +48,7 @@ import android.content.DialogInterface.OnClickListener;
 import android.content.Intent;
 import android.content.OperationApplicationException;
 import android.database.Cursor;
+import android.database.MatrixCursor;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.net.Uri.Builder;
@@ -351,7 +352,7 @@ public class MultiPickContactActivity extends ListActivity implements
         mSearchEditor.setOnClickListener(this);
         mSearchEditor.setOnTouchListener(this);
         mSearchEditor.setOnEditorActionListener(this);
-        if (isPickCall() || isPickSim()) {
+        if (isPickCall()/* || isPickSim()*/) {
             mSearchEditor.setVisibility(View.INVISIBLE);
         }
         mSelectAllCheckBox = (CheckBox) findViewById(R.id.select_all_check);
@@ -1015,12 +1016,45 @@ public class MultiPickContactActivity extends ListActivity implements
             return;
         }
 
+        if (mMode == MODE_SEARCH_SIM) {
+            final MatrixCursor cursor = new MatrixCursor(COLUMN_NAMES);
+            filterCursor(cursor, s.toString().toLowerCase());
+            mAdapter.changeCursor(cursor);
+            return;
+        }
         Uri uri = Uri.withAppendedPath(getFilterUri(), Uri.encode(s.toString()));
         String[] projection = getProjectionForQuery();
         String selection = getSelectionForQuery();
         String[] selectionArgs = getSelectionArgsForQuery();
         mQueryHandler.startQuery(QUERY_TOKEN, null, uri, projection, selection,
                 selectionArgs, getSortOrder(projection));
+    }
+
+    private void filterCursor(MatrixCursor cursor, String filter) {
+        Cursor originalCursor = mAdapter.getCursor();
+        if (originalCursor == null) {
+           return;
+        }
+
+        originalCursor.moveToPosition(-1);
+        while (originalCursor.moveToNext()) {
+            Object[] contact = new Object[5];
+            String id = String.valueOf(originalCursor.getLong(SIM_COLUMN_ID));
+            String name = originalCursor.getString(SIM_COLUMN_DISPLAY_NAME);
+            String number = originalCursor.getString(SIM_COLUMN_NUMBER);
+            String email = originalCursor.getString(SIM_COLUMN_EMAILS);
+            String anrs = originalCursor.getString(SIM_COLUMN_ANRS);
+            if ((name != null && name.toLowerCase().contains(filter))
+                    || (number != null && number.toLowerCase().contains(filter))
+                    || (email != null && email.toLowerCase().contains(filter))) {
+                contact[0] = name;
+                contact[1] = number;
+                contact[2] = email;
+                contact[3] = anrs;
+                contact[4] = id;
+                cursor.addRow(contact);
+            }
+        }
     }
 
     public void updateContent() {
