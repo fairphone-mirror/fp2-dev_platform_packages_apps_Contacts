@@ -1138,6 +1138,8 @@ public class MultiPickContactActivity extends ListActivity implements
         }
     }
 
+    private Toast mToast = null;
+
     private class QueryHandler extends AsyncQueryHandler {
         protected WeakReference<MultiPickContactActivity> mActivity;
 
@@ -1158,8 +1160,12 @@ public class MultiPickContactActivity extends ListActivity implements
             final MultiPickContactActivity activity = mActivity.get();
             activity.mAdapter.changeCursor(cursor);
             if (cursor == null || cursor.getCount() == 0) {
-                Toast.makeText(mContext, R.string.listFoundAllContactsZero,
-                        Toast.LENGTH_SHORT).show();
+                if (mToast != null) {
+                    mToast.cancel();
+                    mToast = null;
+                }
+                mToast = Toast.makeText(mContext, R.string.listFoundAllContactsZero, Toast.LENGTH_SHORT);
+                mToast.show();
             }
         }
     }
