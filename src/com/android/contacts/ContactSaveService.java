@@ -1192,7 +1192,11 @@ public class ContactSaveService extends IntentService {
                 getContentResolver().delete(contactUri, null, null);
             }
         } else {
-            getContentResolver().delete(contactUri, null, null);
+            try {
+                getContentResolver().delete(contactUri, null, null);
+            } catch (SQLiteFullException e) {
+                e.printStackTrace();
+            }
         }
     }
 
