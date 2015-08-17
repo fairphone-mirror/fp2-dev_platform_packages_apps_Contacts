@@ -96,6 +96,7 @@ public class RawContactEditorView extends BaseRawContactEditorView {
     private Cursor mGroupMetaData;
     private DataKind mGroupMembershipKind;
     private RawContactDelta mState;
+    private PopupMenu mPopupMenu = null;
 
     private boolean mPhoneticNameAdded;
 
@@ -180,6 +181,9 @@ public class RawContactEditorView extends BaseRawContactEditorView {
         bundle.putBoolean(KEY_ORGANIZATION_VIEW_EXPANDED, mOrganizationViewExpanded);
         // super implementation of onSaveInstanceState returns null
         bundle.putParcelable(KEY_SUPER_INSTANCE_STATE, super.onSaveInstanceState());
+        if (mPopupMenu != null) {
+            mPopupMenu.dismiss();
+        }
         return bundle;
     }
 
@@ -605,6 +609,7 @@ public class RawContactEditorView extends BaseRawContactEditorView {
             }
         });
 
+        mPopupMenu = popupMenu;
         popupMenu.show();
     }
 }
