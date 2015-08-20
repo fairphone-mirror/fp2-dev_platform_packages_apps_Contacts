@@ -1198,8 +1198,6 @@ public class MultiPickContactActivity extends ListActivity implements
                     mToast.cancel();
                     mToast = null;
                 }
-                mToast = Toast.makeText(mContext, R.string.listFoundAllContactsZero, Toast.LENGTH_SHORT);
-                mToast.show();
             }
         }
     }
