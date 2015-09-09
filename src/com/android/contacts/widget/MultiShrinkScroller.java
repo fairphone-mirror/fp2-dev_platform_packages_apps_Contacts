@@ -323,7 +323,10 @@ public class MultiShrinkScroller extends FrameLayout {
                         : mPhotoViewContainer.getWidth();
                 setHeaderHeight(getMaximumScrollableHeaderHeight());
                 mMaximumHeaderTextSize = mLargeTextView.getHeight();
-                if (mIsTwoPanel) {
+                /* ST: modify for FPII-1110
+                 * orig: if (mIsTwoPanel) { @{ */
+                if (getResources().getBoolean(R.bool.quickcontact_two_panel)) {
+                /* @} */
                     mMaximumHeaderHeight = getHeight();
                     mMinimumHeaderHeight = mMaximumHeaderHeight;
                     mIntermediateHeaderHeight = mMaximumHeaderHeight;
