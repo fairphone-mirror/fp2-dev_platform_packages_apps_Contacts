@@ -1362,11 +1362,15 @@ public class MultiPickContactActivity extends ListActivity implements
 
                 int slot = SimContactsConstants.SUB_INVALID;
                 if (subId != null && !subId.equals("E")) {
-                    slot = SubscriptionManager.getSlotId(Integer.parseInt(subId));
+                      if (subId.contains("@")){
+                          subSlotText.setText(subId);
+                      }else{
+                          slot = SubscriptionManager.getSlotId(Integer.parseInt(subId));
+                          subSlotText.setText(MoreContactUtils.getMultiSimAliasesName(
+                          MultiPickContactActivity.this, slot));
+                      }
                 }
-                // set slot
-                subSlotText.setText(MoreContactUtils.getMultiSimAliasesName(
-                        MultiPickContactActivity.this, slot));
+
             }
 
             CheckBox checkBox = (CheckBox) view.findViewById(R.id.pick_contact_check);
